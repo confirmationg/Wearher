@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WeatherNow — Live Weather App</title>
+    <meta name="description" content="A simple weather app using the OpenWeatherMap API" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- =============================================
+         BACKGROUND BLOBS (decorative)
+    ============================================== -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <!-- =============================================
+         MAIN APP CARD
+    ============================================== -->
+    <main class="app-card" id="app">
+
+      <!-- ---- Header ---- -->
+      <header class="app-header">
+        <span class="app-logo">&#9925;</span>
+        <h1 class="app-title">WeatherNow</h1>
+      </header>
+
+      <!-- ---- Search Bar ---- -->
+      <section class="search-section" aria-label="City search">
+        <div class="search-wrapper">
+          <span class="search-icon">&#128269;</span>
+          <input
+            type="text"
+            id="cityInput"
+            class="search-input"
+            placeholder="Enter a city name..."
+            autocomplete="off"
+            aria-label="City name"
+          />
+          <button id="searchBtn" class="search-btn" aria-label="Search weather">
+            Search
+          </button>
+        </div>
+      </section>
+
+      <!-- =============================================
+           STATES — only one visible at a time (via JS)
+      ============================================== -->
+
+      <!-- ---- Default / Welcome State ---- -->
+      <section class="state state--default" id="stateDefault" aria-live="polite">
+        <div class="state-icon">&#127758;</div>
+        <p class="state-text">Search for a city to see the current weather</p>
+      </section>
+
+      <!-- ---- Loading State ---- -->
+      <section class="state state--loading hidden" id="stateLoading" aria-live="polite" aria-busy="true">
+        <div class="spinner"></div>
+        <p class="state-text">Fetching weather data...</p>
+      </section>
+
+      <!-- ---- Error State ---- -->
+      <section class="state state--error hidden" id="stateError" aria-live="assertive">
+        <div class="state-icon">&#10060;</div>
+        <p class="state-text" id="errorMessage">City not found. Please try again.</p>
+      </section>
+
+      <!-- ---- Weather Result State ---- -->
+      <section class="state state--result hidden" id="stateResult" aria-live="polite">
+
+        <!-- City & Country -->
+        <div class="result-location">
+          <h2 class="result-city" id="resultCity">--</h2>
+          <span class="result-country" id="resultCountry">--</span>
+        </div>
+
+        <!-- Weather Icon + Temperature -->
+        <div class="result-main">
+          <img
+            id="weatherIcon"
+            class="weather-icon"
+            src=""
+            alt="Weather condition icon"
+            width="100"
+            height="100"
+          />
+          <div class="result-temp-wrapper">
+            <span class="result-temp" id="resultTemp">--</span>
+            <span class="result-unit">&deg;C</span>
+          </div>
+        </div>
+
+        <!-- Condition Label -->
+        <p class="result-condition" id="resultCondition">--</p>
+
+        <!-- Detail Cards -->
+        <div class="result-details">
+
+          <div class="detail-card">
+            <span class="detail-icon">&#127777;&#65039;</span>
+            <span class="detail-label">Feels Like</span>
+            <span class="detail-value" id="resultFeelsLike">--</span>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-icon">&#128167;</span>
+            <span class="detail-label">Humidity</span>
+            <span class="detail-value" id="resultHumidity">--</span>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-icon">&#128168;</span>
+            <span class="detail-label">Wind</span>
+            <span class="detail-value" id="resultWind">--</span>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-icon">&#128065;&#65039;</span>
+            <span class="detail-label">Visibility</span>
+            <span class="detail-value" id="resultVisibility">--</span>
+          </div>
+
+        </div><!-- /.result-details -->
+
+      </section><!-- /#stateResult -->
+
+    </main><!-- /.app-card -->
+
+    <!-- =============================================
+         JAVASCRIPT  (students will fill this in)
+    ============================================== -->
+    <script src="app.js"></script>
+  </body>
+</html>
